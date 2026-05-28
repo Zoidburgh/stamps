@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Frame — Capture Puzzle Prototype</title>
+  <style>
+    html, body {
+      margin: 0;
+      background: #06080b;
+      color: #cccccc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 14px;
+    }
+    .play-area {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    canvas {
+      background: #000;
+      image-rendering: pixelated;
+      border: 1px solid #2a2f38;
+      max-width: 100%;
+      height: auto;
+    }
+    #hud-panel {
+      min-width: 280px;
+      max-width: 360px;
+      background: #16191f;
+      border: 1px solid #2a2f38;
+      padding: 12px 14px;
+      color: #e6e6e6;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    #hud-panel .row-photos { font-size: 14px; color: #e6e6e6; margin-bottom: 8px; }
+    #hud-panel .row-constraint { font-family: ui-monospace, monospace; }
+    #hud-panel .row-constraint.ok { color: #5cff8f; }
+    #hud-panel .row-constraint.bad { color: #ff9aa2; }
+    #hud-panel .row-dim { color: #9aa0a8; font-size: 11px; }
+    #hud-panel .row-flash { color: #ff9aa2; }
+    #hud-panel .section { margin-top: 8px; }
+    #hud-panel h4 {
+      font-size: 11px;
+      color: #9aa0a8;
+      margin: 8px 0 4px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .legend {
+      font-size: 12px;
+      color: #8a8f99;
+      max-width: 880px;
+      line-height: 1.55;
+    }
+    .legend code {
+      color: #d6d6d6;
+      background: #16191f;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+    .swatch {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      vertical-align: -1px;
+      margin-right: 4px;
+      border: 1px solid #2a2f38;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="play-area">
+      <canvas id="game-canvas" width="640" height="640"></canvas>
+      <aside id="hud-panel"></aside>
+    </div>
+    <div class="legend">
+      Constraint puzzle v0 &mdash; satisfy every color's rule simultaneously.
+      <strong>Red</strong>: must form one L-shape (≥3 cells, one 90° bend).
+      <strong>Blue</strong>: no two blues can touch (4-neighbor).
+      <strong>White</strong>: must form exactly one 2×2 block.<br />
+      <strong>Click</strong> / <strong>C</strong>: capture &middot;
+      <strong>R</strong>: rotate (Shift+R reverse) &middot;
+      <strong>Click</strong> / <strong>Space</strong>: place &middot;
+      <strong>Right-click hold</strong>: peek behind ghost &middot;
+      <strong>Esc</strong>: discard held &middot;
+      <strong>Z</strong>: undo &middot;
+      <strong>X</strong>: reset &middot;
+      <strong>N</strong>: new random level<br />
+      <span class="swatch" style="background:#e85a5a"></span>red&nbsp;&nbsp;
+      <span class="swatch" style="background:#5a9be8"></span>blue&nbsp;&nbsp;
+      <span class="swatch" style="background:#e6e6e6"></span>white&nbsp;&nbsp;
+      <span class="swatch" style="background:#0e1116"></span>empty (transparent in stamps)
+    </div>
+  </main>
+  <script type="module" src="/src/app/main.ts"></script>
+</body>
+</html>

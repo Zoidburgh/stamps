@@ -1,0 +1,20 @@
+{
+  "name": "frame-prototype",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Capture-puzzle prototype: top-down surface resolver as the backbone.",
+  "scripts": {
+    "test": "tsx src/core/__tests__/resolver.test.ts && tsx src/core/__tests__/capture.test.ts && tsx src/core/__tests__/connectivity.test.ts && tsx src/core/__tests__/constraints.test.ts",
+    "typecheck": "tsc --noEmit",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3",
+    "vite": "^5.4.0"
+  }
+}
